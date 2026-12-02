@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Spam Detection System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Email Spam Detection System</h1>
+
+        <p>Check whether your message is Spam or Not Spam</p>
+
+        <form method="POST">
+
+            <textarea
+                name="message"
+                placeholder="Enter your email or message here..."
+                required
+            >{{ message }}</textarea>
+
+            <button type="submit">Check Message</button>
+
+        </form>
+
+        {% if error %}
+            <h3 style="color: rgba(240, 2, 2, 0.902);">{{ error }}</h3>
+        {% endif %}
+
+        {% if result %}
+
+            {% if result == "Spam Message" %}
+                <h2 style="color: red;">{{ result }}</h2>
+            {% else %}
+                <h2 style="color: green;">{{ result }}</h2>
+            {% endif %}
+
+            <p>Confidence Score: {{ confidence }}%</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
